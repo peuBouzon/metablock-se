@@ -76,11 +76,11 @@ if __name__ == '__main__':
     print("- Converting the labels to numbers")
     df = label_categorical_to_number (df, PAD20.TARGET_COLUMN, col_target_number=PAD20.TARGET_NUMBER_COLUMN)
     
-    config.DATA_PATH.parent.mkdir(exist_ok=True)
-    config.DATA_PATH.mkdir(exist_ok=True)
+    config.PAD_20_DATA_PATH.parent.mkdir(exist_ok=True)
+    config.PAD_20_DATA_PATH.mkdir(exist_ok=True)
 
     print("- Simulating missing data")
-    simulate_missing_data(df, save_folder=config.DATA_PATH,
+    simulate_missing_data(df, save_folder=config.PAD_20_DATA_PATH,
                             encoder_function=generate_sentence,
                             encoder_name= f'sentence',
                             features=PAD20.RAW_CATEGORICAL_FEATURES + PAD20.NUMERICAL_FEATURES,

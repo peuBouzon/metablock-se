@@ -96,9 +96,9 @@ def main (_folder, _lr_init, _sched_factor, _sched_min_lr, _sched_patience, _bat
 
     _get_metadata_fn = None
     if _preprocessing == 'onehot' or _preprocessing is None:
-        file_path = config.DATA_PATH / f'pad-ufes-20-one-hot-missing-{_missing_percentage}.csv'
+        file_path = config.PAD_20_DATA_PATH / f'pad-ufes-20-one-hot-missing-{_missing_percentage}.csv'
     else:
-        file_path = config.DATA_PATH / f'pad-ufes-20-sentence-missing-{_missing_percentage}.csv'
+        file_path = config.PAD_20_DATA_PATH / f'pad-ufes-20-sentence-missing-{_missing_percentage}.csv'
         
         # function to generate embeddings from SBERT models
         _get_metadata_fn = partial(get_metadata, sentence_model=get_sentence_transformer(_llm_type), 

@@ -1,8 +1,10 @@
+import argparse
 import time
 
 from sacred.observers import FileStorageObserver
 from models.models_hub import CONFIG_METABLOCK_BY_MODEL
-from benchmarks.pad20.folder_experiment import ex as experiment
+from benchmarks.pad20.folder_experiment import ex as pad_20_experiment
+from benchmarks.isic2019.folder_experiment import ex as isic_2019_experiment
 
 def get_comb_method_and_preprocessing(_comb_method):
     if _comb_method:
@@ -12,6 +14,21 @@ def get_comb_method_and_preprocessing(_comb_method):
     return None, None
 
 if __name__=="__main__":
+    argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description='Run kfold validation')
+    parser.add_argument('--benchmark', type=str, default='pad20', choices=['isic2019', 'pad20'])
+    
+    args = parser.parse_args()
+    benchmark = args.benchmark
+
+    config_metablock = None
+    if benchmark == 'pad20':
+        experiment = pad_20_experiment
+        config_metablock = 81
+    elif benchmark == 'isic2019':
+        experiment = isic_2019_experiment
+        config_metablock = 13
+
     start_time = str(time.time()).replace('.', '')
 
     optimizer = 'adam'
@@ -34,7 +51,7 @@ if __name__=="__main__":
                 folder_name = f'{training_info_folder}/{start_time}/{comb_method_folder}/{model_name}/missing_{missing_percentage}'
 
                 for folder in range(1, 6):
-                    save_folder = f"benchmarks/pad20/results/{folder_name}/folder_{str(folder)}"
+                    save_folder = f"benchmarks/{args.benchmark}/results/{folder_name}/folder_{str(folder)}"
 
                     experiment.observers = []
                     experiment.observers.append(FileStorageObserver.create(save_folder))
